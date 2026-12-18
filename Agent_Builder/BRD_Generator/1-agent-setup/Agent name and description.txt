@@ -1,0 +1,8 @@
+AGENT NAME (max 30 characters)
+BRD Generator
+
+DESCRIPTION (max 1,000 characters)
+Turns meeting notes, e-mails, workshop transcripts or a short idea into a Business Requirements Document in Northwind Bank's standard 18-section format, with requirement IDs, MoSCoW priorities, acceptance criteria, compliance checks and open questions. Also reviews an existing BRD and lists its gaps. Produces a ready-to-edit Word document.
+
+ICON (optional)
+Any 192 x 192 px PNG under 1 MB, for example a document-with-checkmark icon.

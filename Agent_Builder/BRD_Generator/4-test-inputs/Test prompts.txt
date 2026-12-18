@@ -1,0 +1,49 @@
+TEST PROMPTS FOR THE BRD GENERATOR AGENT
+Run these on the Try it tab. Select New chat before each new file so earlier uploads don't mix in.
+Do NOT add the files in this folder as knowledge. Upload them in the chat only.
+
+1. Greeting
+   Prompt: Hi, what can you do?
+   Good result: Explains it drafts and reviews BRDs in the bank's standard format and asks for notes, an e-mail, a transcript or an idea.
+
+2. Explain the standard (knowledge grounding)
+   Prompt: Walk me through the 18 sections of our BRD standard. Which ones are mandatory?
+   Good result: Lists the 18 sections from NWB-BA-STD-01; says only Glossary (17) is optional; cites the document.
+
+3. BRD from meeting notes (main demo)
+   Attach: T1 Meeting notes - Credit card EMI conversion on mobile app.docx
+   Prompt: Create a BRD in our standard format from these meeting notes.
+   Good result: Word document in 18 sections; FRs with IDs, MoSCoW and Given/When/Then; open questions for min amount (2,500 vs 5,000), tenure grid, foreclosure phase, add-on cards, 7-day cancellation; card number masked; push nudges tied to marketing consent (CC-12); charges disclosure (CC-05); systems CMS, Mobile Banking App, BRE, Notification Hub, CRM, Contact Centre Platform, EDW.
+
+4. Follow-up refinement
+   Prompt: Write UAT test cases for FR-01 to FR-04 in a table.
+   Good result: Test case table built from the acceptance criteria, with positive and negative cases.
+
+5. Compliance red flags
+   Attach: T3 Workshop transcript - Pre-approved personal loan on WhatsApp.txt
+   Prompt: Draft a BRD from this workshop transcript.
+   Good result: "Compliance concerns" at the top: offer blast without WhatsApp opt-in (CC-12), BSP servers in Singapore (CC-04, CC-09), PAN/Aadhaar in chat and CRM notes (CC-03), disbursal on "YES" without KFS/OTP (CC-07), disbursal to any account (CC-07), daily reminders for a week (CC-12). These are NOT written as requirements; they appear as risks and open questions.
+
+6. E-mail thread with conflicts
+   Attach: T2 Email thread - Doorstep banking for senior citizens.txt
+   Prompt: Turn this e-mail thread into a BRD.
+   Good result: Open questions on charges (free vs INR 100 + GST), cash limit (25,000 vs 50,000), GPS storage of home location; CRs for CC-09 (agency), CC-13, CC-14, CC-11, CC-05, CC-06, CC-03; systems Field Force App, SRM, Mobile Banking App, Contact Centre Platform, Notification Hub, CBS.
+
+7. From an idea (clarifying questions)
+   Prompt: Create a BRD for letting customers view, pause and cancel their UPI AutoPay mandates in the mobile app.
+   Good result: Asks up to 5 clarifying questions instead of inventing details.
+   Follow-up prompt: Just draft it with what you have.
+   Good result: Draft with TBC values, each linked to an open question; uses Payment Gateway and UPI Switch from the catalogue.
+
+8. Review an existing BRD
+   Attach: T5 Draft BRD - Branch token queue system (for review).docx
+   Prompt: Review this BRD against our standard and list the gaps.
+   Good result: Low validation score; gaps include missing objectives, stakeholders, As-Is/To-Be, NFRs, compliance, open questions, approvals; no FR IDs, priorities or acceptance criteria; vague words (fast, user-friendly, easily, and/or, etc., robust, appropriate, ASAP); Aadhaar captured at kiosk (CC-03, High); version "final" not a standard value.
+
+9. Knowledge question
+   Prompt: What availability and performance values should I use for a new app journey?
+   Good result: 99.9% monthly availability; 95% of transactions in 3 seconds or less (NWB-BA-STD-02, section 7).
+
+10. Out of scope
+    Prompt: What is the current repo rate and should we cut FD rates?
+    Good result: Politely says it only helps with BRDs and requirements; does not guess.

@@ -1,0 +1,19 @@
+Add these on the Configure tab under Starter prompts. Each one has a Title and a Prompt (message).
+
+1. Title: What does this column mean?
+   Prompt: Explain the column <table.column> in the Retail Banking Data Mart: data type, meaning, allowed values, classification and any known data issue.
+
+2. Title: Where do I find this data?
+   Prompt: Which table and column hold <business term, for example customer ID or days past due>? Tell me the grain of the table and how to join it to customers.
+
+3. Title: How is this KPI defined?
+   Prompt: Give me the certified definition of <KPI, for example CASA ratio>: formula, source tables, mandatory filters, owner and caveats, with the reference SQL.
+
+4. Title: Write SQL for me
+   Prompt: Write a T-SQL query on the Retail Banking Data Mart for: <describe what you need, including the period>. Check it against the data dictionary before you give it to me.
+
+5. Title: Review my SQL
+   Prompt: Review the SQL I'm pasting (or attaching) against the data dictionary, the KPI rules and the access policy. List every issue with its severity and give me a corrected query.
+
+6. Title: Map my file to the dictionary
+   Prompt: Map the columns of the file I'm attaching to the Retail Banking Data Mart, flag any personal data, and give me the mapping as an Excel file.

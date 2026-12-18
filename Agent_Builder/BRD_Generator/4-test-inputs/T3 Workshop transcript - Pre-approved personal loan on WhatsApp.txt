@@ -1,0 +1,43 @@
+Workshop transcript (auto-generated, lightly edited)
+Topic: Pre-approved personal loans on WhatsApp
+Date: 15-Dec-2026, 11:00 to 11:50 IST
+Participants: Karan Malhotra (Head - Retail Assets), Ishita Bose (Marketing), Manoj Pillai (Sales - Personal Loans), Ananya Rao (Digital Banking - WhatsApp), Sunil Desai (Credit Risk)
+
+[00:01] Karan: Thanks all. The idea is simple: we already have about 3.4 lakh customers with pre-approved personal loan offers from the BRE, up to INR 5 lakh. Conversion through the app is 1.8%. WhatsApp open rates are much higher. I want a customer to be able to take the loan end to end on WhatsApp.
+
+[00:03] Ishita: From Marketing, we'd blast the offer to all 3.4 lakh customers on WhatsApp in week one. They're our own customers so we don't need separate consent, right?
+
+[00:04] Ananya: Only about 1.2 lakh of them have opted in to WhatsApp banking. The rest haven't.
+
+[00:05] Ishita: We can use the bulk tool from the BSP for the rest. It's cheaper anyway. The BSP's servers are in Singapore, but it's just marketing.
+
+[00:07] Karan: Journey - customer gets the offer, replies YES, picks amount and tenure, and we disburse. I want money in the account within 5 minutes of YES.
+
+[00:08] Sunil: Amount from INR 50,000 to the pre-approved limit. Tenure 12 to 60 months. Rate based on the BRE risk band, 10.75% to 16% p.a. Processing fee 1.5% plus GST.
+
+[00:10] Manoj: For sales tracking, can the bot ask for the customer's PAN and Aadhaar number to double-check identity? We can save it in CRM notes so RMs see it.
+
+[00:12] Ananya: The WhatsApp platform supports interactive buttons, list pickers and document send. We can send the loan agreement as a PDF in chat.
+
+[00:14] Karan: Also, if the customer doesn't respond, I want reminders every day for a week.
+
+[00:16] Sunil: Bureau pull is needed again if the offer is older than 30 days. And we must not disburse if there are any DPD on existing loans with us.
+
+[00:18] Manoj: What about customers who want a higher amount than pre-approved? Can they request on WhatsApp and we call them?
+
+[00:20] Karan: Yes, lead goes to CRM for the RM.
+
+[00:22] Ishita: Can we auto-increase the offer amount for customers who don't respond, to tempt them?
+
+[00:24] Sunil: That's a credit policy change, not today.
+
+[00:26] Ananya: Disbursal goes to their savings account with us. What if they want it to another bank account?
+
+[00:27] Karan: Let's allow any account they type in. Flexibility.
+
+[00:30] Karan: Targets - move PA loan conversion from 1.8% to 4% in 6 months, and disburse INR 600 crore through WhatsApp in year one.
+
+[00:33] Ananya: Volumes - we'd need to handle maybe 15,000 concurrent chats on campaign days.
+
+[00:35] Karan: Go-live by end of February. Let's get a BRD out this week.
+[End of transcript]

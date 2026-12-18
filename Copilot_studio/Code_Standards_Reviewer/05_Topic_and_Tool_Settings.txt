@@ -1,0 +1,81 @@
+CODE STANDARDS REVIEWER - TOPIC AND TOOL SETTINGS (copy from here)
+=====================================================================
+
+AGENT
+Name: Code Standards Reviewer
+Description: Reviews code snippets against the Contoso Coding Standards and suggests fixes.
+
+KNOWLEDGE
+Name: Contoso Coding Standards
+Description: Contoso Coding Standards: rule IDs, severity, fixes, verdict logic, exception process and FAQ. Use for questions about rules, severity, verdicts and exceptions.
+
+---------------------------------------------------------------------
+TOOLS
+---------------------------------------------------------------------
+1) Review code against standards   [Prompt]   REQUIRED
+Description: Reviews a code snippet against every Contoso coding rule and returns the verdict, findings by rule ID and corrected code.
+Input: CodeSnippet (Text)
+Prompt text: see 04_Review_Prompt.txt
+
+2) Send an email (V2)   [Office 365 Outlook connector]   OPTIONAL
+Description: Emails an exception request to the tech lead after the user confirms.
+
+3) Log review result   [Agent flow]   OPTIONAL
+Description: Records the date, user and review summary line in an Excel table.
+Flow: When an agent calls the flow (inputs User, Summary) -> Excel Online (Business) Add a row into a table (ReviewLog) -> Respond to the agent
+Date column expression: utcNow()
+Summary input formula in the topic: First(Split(Topic.ReviewResult.text, Char(10))).Value
+
+---------------------------------------------------------------------
+TOPICS
+---------------------------------------------------------------------
+A) Review code   (custom, REQUIRED)
+Trigger description:
+Use when the user asks for a code review, pastes source code, or asks to check, review or fix code against the coding standards.
+Question: Paste the code you want reviewed, in one message.
+  Identify: User's entire response   Save as: CodeSnippet
+Tool: Review code against standards   Input CodeSnippet = Topic.CodeSnippet   Output: ReviewResult
+Message: {ReviewResult}   (use ReviewResult.text if it is a record)
+(Optional) Tool: Log review result
+Question: Review another snippet?   Identify: Boolean   Save as: ReviewAgain
+Condition: ReviewAgain = true -> Go to step: the CodeSnippet question
+Else Message: Thanks. Remember to get a human approval before merging.  -> End all topics
+
+B) Conversation Start   (system, edit)
+Message:
+Hi, I'm the Code Standards Reviewer. I check code against the Contoso Coding Standards and suggest fixes.
+
+- Say "review my code" and paste a snippet
+- Ask about a rule, for example "What does ERR-02 mean?"
+- Ask for an exception, for example "I need an exception for NAM-02"
+
+Please don't paste real secrets or confidential code.
+
+C) Explain a standard   (custom, SHOULD)
+Trigger description:
+Use when the user asks what a coding rule means, asks about severity levels, verdicts, rule IDs or the exception policy, without submitting code for review.
+Node: Generative answers   Input: System.Activity.Text   Data source: Contoso Coding Standards only
+
+D) Request an exception   (custom, COULD)
+Trigger description:
+Use when the user asks for an exception, waiver or permission to skip a coding rule.
+Question: Which rule ID do you need an exception for? (for example NAM-02)
+  Identify: User's entire response   Save as: RuleId
+Condition (formula):
+Upper(Trim(Topic.RuleId)) in ["SEC-01", "SEC-02", "SEC-03", "LOG-02"]
+  True -> Message: {RuleId} protects against a security or data-protection risk, so the Contoso standard allows no exception. Please fix the code instead. I can review the fix if you paste it.  -> End current topic
+  Else -> Question: Briefly, why do you need the exception, and for which file or component?
+            Identify: User's entire response   Save as: Reason
+          Question: Send this exception request for {RuleId} to the tech lead?
+            Identify: Boolean   Save as: Confirm
+          Condition: Confirm = true
+            True -> Tool: Send an email (V2)
+                      To: <tech lead email>
+                      Subject (formula): "Coding standard exception request: " & Topic.RuleId
+                      Body (formula): "Requested by: " & System.User.DisplayName & "<br>Rule ID: " & Topic.RuleId & "<br>Reason: " & Topic.Reason & "<br>Exceptions last at most 90 days. Please reply to approve or reject."
+                    Message: Done. I've sent your request for {RuleId} to the tech lead. Exceptions last at most 90 days. Add // STANDARDS-EXCEPTION {RuleId} <approval ref> <expiry date> at the code once approved.
+            Else -> Message: OK, I didn't send anything.  -> End current topic
+
+E) Fallback   (system, edit)
+Message:
+I can only review code against the Contoso Coding Standards and answer questions about those standards. Try "review my code" or ask about a rule ID such as SEC-01.

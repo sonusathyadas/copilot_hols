@@ -1,0 +1,19 @@
+Add these on the Configure tab under Starter prompts. Each one has a Title and a Prompt (message).
+
+1. Title: Draft a BRD from my notes
+   Prompt: Create a BRD in our standard format from the file I'm attaching. Raise open questions for anything unclear or conflicting, and give me the Word document.
+
+2. Title: Start a BRD from an idea
+   Prompt: I have an idea for a new feature and no document yet. Ask me the key questions you need, then draft a BRD in our standard format.
+
+3. Title: Review my BRD
+   Prompt: Review the attached BRD against our BRD standard and the regulatory and control checklist. List every gap with its severity and a suggested fix.
+
+4. Title: Write acceptance criteria
+   Prompt: Write Given/When/Then acceptance criteria (one positive and one negative case each) for these requirements: <paste requirements>
+
+5. Title: Which controls apply?
+   Prompt: Which items from the BRD regulatory and control checklist apply to this change, and what should the BRD say for each? Change: <describe the change>
+
+6. Title: Explain our BRD format
+   Prompt: Walk me through the 18 sections of our BRD standard. Which ones are mandatory and what goes in each?

@@ -1,0 +1,52 @@
+From: Ramesh Gupta (Head - Branch Banking Operations)
+To: BA Team; Lakshmi Iyer (Operations Risk); Farhan Qureshi (Compliance); Deepak Joshi (IT - Field Force App)
+Date: 09-Dec-2026 10:42
+Subject: RE: RE: Doorstep banking for senior citizens - requirement
+
+Team,
+
+Pulling together the asks from last week so BA can draft the BRD. We want to launch doorstep banking for senior citizens (70+) and customers with disabilities, starting with 40 branches in Mumbai, Pune and Bengaluru, then pan-India.
+
+Services in phase 1:
+- Cash pickup (deposit into own savings account) and cash delivery (withdrawal)
+- Cheque pickup
+- Pickup of documents for KYC update
+- Delivery of demand drafts and cheque books
+- Life certificate pickup for pensioners (Nov-Dec peak)
+
+Customers should book a visit through the mobile app, the contact centre or by calling their home branch. Slot booking (2-hour slots, 9am to 5pm, Mon-Sat). Visit must happen within 2 working days of the request.
+
+Today we get about 2,300 requests a month informally through branches and handle them on registers and WhatsApp groups. No tracking, no MIS. We had 2 complaints last quarter where nobody turned up.
+
+Charges: I want this free for 70+ customers. It is a service commitment.
+
+Regards, Ramesh
+
+----
+From: Lakshmi Iyer (Operations Risk)
+Date: 08-Dec-2026 18:05
+
+Ramesh, a few points from Ops Risk:
+1. Cash limit per visit should be INR 25,000. Your team mentioned 50,000 in the meeting - we can't agree to that without cash-in-transit insurance cover being revised.
+2. We will use the empanelled agency (SafeServe Field Services Pvt Ltd) for field staff in phase 1. That is an outsourcing arrangement and needs vendor risk sign-off.
+3. Customer must verify the agent: agent photo and name shared by SMS before the visit, and customer gives an OTP at handover.
+4. Agency staff must not keep cash overnight - deposit at branch same day.
+5. Suggest a charge of INR 100 + GST per visit for non-financial services to cover agency cost. Financial services free.
+
+Lakshmi
+
+----
+From: Deepak Joshi (IT - Field Force App)
+Date: 08-Dec-2026 16:20
+
+The Field Force App already does task allocation and GPS for collections staff. We can extend it for doorstep visits - 6 weeks. Requests from app/contact centre would go via SRM. Agency staff can be given restricted login. We'd need a new SMS template for agent details.
+
+Also, can someone confirm whether GPS location of the customer's home can be stored? I think we will need address geo-tagging for routing.
+
+----
+From: Farhan Qureshi (Compliance)
+Date: 05-Dec-2026 11:10
+
+Initial view: please make sure eligibility check (age from CBS / disability declaration), charges disclosed before booking, cash receipts given at doorstep, and grievance escalation shown. Also it should work for customers who don't use the app - not everyone is digital. I'll review the BRD.
+
+Farhan

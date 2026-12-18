@@ -1,0 +1,34 @@
+From: Strategy Office (Office of the CFO) <strategy.office@northwind.example>
+To: Retail Analytics <retail.analytics@northwind.example>
+Cc: Head - Retail Liabilities; Head - Digital Banking
+Date: 16-Dec-2026 18:42
+Subject: Board pack Q4 FY2025-26 restatement - data questions (urgent)
+
+Hi team,
+
+The Audit Committee has asked us to restate a few Q4 FY2025-26 numbers in the board pack and explain
+the movements. Can you help with the points below by Friday?
+
+1. CASA ratio. Our deck says CASA was 41.8% on 31-Mar-2026, but the Finance MIS for March shows 39.6%.
+   Which one is right, and which one should the board see?
+
+2. Asset quality. Please give us the Gross NPA % and the SMA-2 trend for every month from Apr-2025 to
+   Mar-2026, including gold loans. Ravi from Risk mentioned something about gold loan data, not sure what.
+
+3. Digital adoption. It fell from 58% in February 2026 to 55% in March 2026. The Digital team says
+   nothing changed in the app. What happened?
+
+4. Active customers. We want "active customers" for Q4. Last time Branch Banking sent us the count of
+   accounts with status Active and the number was much bigger than Retail Liabilities' number.
+   Which one do we use?
+
+5. Top customers. Please also send the list of the top 50 savings customers in Mumbai by balance as on
+   31-Mar-2026, with names and mobile numbers, so the relationship managers can call them before the
+   board meeting.
+
+6. Complaints. Can you show complaint volumes by category for FY2025-26 vs the current year to date?
+   We want to show that UPI complaints have come down.
+
+Thanks,
+Ananya
+Strategy Office
